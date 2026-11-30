@@ -803,9 +803,12 @@ body:not(.public-home-page) :is(.card, .content-admin-library, .booking-service-
 .telegram-connect-copy > span:last-child { font-size: 13px; line-height: 1.35; }
 .telegram-connect-button { min-width: 190px; padding: 10px 14px; }
 .home-registration-banner .telegram-connect-copy strong { font-size: 17px; }
-button.notice-dismiss,
-button.notice-dismiss:hover,
-button.notice-dismiss:active {
+body button.notice-dismiss,
+body button.current-visit-dismiss,
+body button.notice-dismiss:hover,
+body button.current-visit-dismiss:hover,
+body button.notice-dismiss:active,
+body button.current-visit-dismiss:active {
   position: absolute;
   top: 4px;
   right: 4px;
@@ -824,9 +827,11 @@ button.notice-dismiss:active {
   cursor: pointer;
   transform: none;
 }
-button.notice-dismiss:hover { background: transparent; color: #0b7168; }
-button.notice-dismiss:focus-visible { outline: 2px solid #0b7168; outline-offset: 1px; }
-button.notice-dismiss .ui-icon { width: 17px; height: 17px; }
+body button.notice-dismiss:hover,
+body button.current-visit-dismiss:hover { color: #0b7168; }
+body button.notice-dismiss:focus-visible,
+body button.current-visit-dismiss:focus-visible { outline: 2px solid #0b7168; outline-offset: 1px; }
+body :is(button.notice-dismiss, button.current-visit-dismiss) .ui-icon { width: 17px; height: 17px; min-width: 17px; }
 [data-dismissible-notice][hidden], .home-telegram-connect-banner[hidden] { display: none; }
 .home-login-admin-link { display: block; margin-top: 14px; color: #5c7770; font-size: 11px; font-weight: 600; text-align: center; text-decoration: underline; text-underline-offset: 3px; }
 .home-login-admin-link:hover, .home-login-admin-link:focus-visible { color: #0b7168; }
@@ -1027,35 +1032,6 @@ body:not(.public-home-page) .nav .account-menu-panel > a.account-menu-logout:foc
 
 .current-visit-banner { position: relative; }
 .current-visit-banner-actions { align-items: center; padding-right: 56px; }
-.current-visit-dismiss {
-  position: absolute;
-  top: 4px;
-  right: 4px;
-  display: grid;
-  width: 32px;
-  min-width: 32px;
-  height: 32px;
-  min-height: 32px;
-  flex: 0 0 32px;
-  place-items: center;
-  padding: 0;
-  border: 0;
-  border-radius: 8px;
-  background: transparent;
-  color: #286350;
-  box-shadow: none;
-  cursor: pointer;
-}
-.current-visit-dismiss:hover,
-.current-visit-dismiss:focus-visible {
-  border-color: transparent;
-  background: transparent;
-  color: #b42318;
-  box-shadow: none;
-  transform: none;
-}
-.current-visit-dismiss:focus-visible { outline: 2px solid #b42318; outline-offset: 1px; }
-.current-visit-dismiss .ui-icon { width: 17px; height: 17px; min-width: 17px; }
 [data-current-visit-banner][hidden] { display: none; }
 @media (max-width: 720px) {
   .current-visit-banner-actions { grid-template-columns: minmax(0, 1fr); }
